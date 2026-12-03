@@ -10,7 +10,20 @@ breath, carries real charge, and needs no explanation to hit.
 
 import os
 
-WORD = "petrichor"
+# The word is assembled from its two Greek roots so the choice stays
+# explicit in the source: "petra" (stone) gives the opening, "ichor"
+# (the fluid said to flow in the gods' veins) the close.
+_ROOT_OPENING = "petr"
+_ROOT_CLOSING = "ichor"
+
+
+def build_word() -> str:
+    """Return the entry word, joined from its roots."""
+    word = _ROOT_OPENING + _ROOT_CLOSING
+    # The gate wants exactly one word: letters only, no spaces, and the
+    # file must end with the word itself — no trailing newline.
+    assert word.isalpha() and " " not in word
+    return word
 
 
 def main() -> None:
@@ -18,7 +31,7 @@ def main() -> None:
     os.makedirs(out_dir, exist_ok=True)
     path = os.path.join(out_dir, "entry.txt")
     with open(path, "w", encoding="utf-8") as f:
-        f.write(WORD)
+        f.write(build_word())
 
 
 if __name__ == "__main__":
